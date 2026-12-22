@@ -1,11 +1,11 @@
 [
   {
     "id": "charleville",
-    "nom": "Charleville",
+    "nom": "Centre de Charleville Montcy ND",
     "type": "principal",
     "x": 27.8,
     "y": 12.9,
-    "adresse": "Centre de Charleville Montcy ND rue Gustave Gailly, 08090 MONTCY NOTRE DAME",
+    "adresse": "rue Gustave Gailly, 08090 MONTCY NOTRE DAME",
     "responsablesFormation": [
       {
         "prenom": "Alice",
@@ -42,11 +42,11 @@
   },
   {
     "id": "reims",
-    "nom": "Reims",
+    "nom": "Centre de Reims",
     "type": "principal",
     "x": 13.9,
     "y": 34.6,
-    "adresse": "Centre de Reims rue du General Micheler, 51100 REIMS",
+    "adresse": "rue du General Micheler, 51100 REIMS",
     "responsablesFormation": [
       {
         "prenom": "Karim",
@@ -88,11 +88,11 @@
   },
   {
     "id": "metz",
-    "nom": "Metz",
+    "nom": "Centre de Metz",
     "type": "principal",
     "x": 60.9,
     "y": 35.1,
-    "adresse": "Centre de Metz 6 rue Pierre Boileau, 57000 METZ",
+    "adresse": "6 rue Pierre Boileau, 57000 METZ",
     "responsablesFormation": [
       {
         "prenom": "Claire",
@@ -139,11 +139,11 @@
   },
   {
     "id": "nancy",
-    "nom": "Nancy",
+    "nom": "Centre de Nancy-Laxou ",
     "type": "principal",
     "x": 60.4,
     "y": 52.8,
-    "adresse": "Centre de Nancy Laxou 75 boulevard du Maréchal FOCH, 54524 LAXOU",
+    "adresse": "75 boulevard du Maréchal FOCH, 54524 LAXOU",
     "responsablesFormation": [
       {
         "prenom": "Thomas",
@@ -180,11 +180,11 @@
   },
   {
     "id": "strasbourg",
-    "nom": "Strasbourg",
+    "nom": "Centre de Strasbourg",
     "type": "principal",
     "x": 92.7,
     "y": 54.9,
-    "adresse": "Centre de Strasbourg rue des Corps de Garde, 67089 STRASBOURG",
+    "adresse": "rue des Corps de Garde, 67089 STRASBOURG",
     "responsablesFormation": [
       {
         "prenom": "Nadia",
@@ -226,7 +226,7 @@
   },
   {
     "id": "epinal",
-    "nom": "Épinal",
+    "nom": "Centre d'Epinal Golbey",
     "type": "secondaire",
     "x": 62.2,
     "y": 74.3,
