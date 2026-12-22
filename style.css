@@ -1,0 +1,78 @@
+/* ---------- Page ---------- */
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 1rem;
+}
+
+/* ---------- Carte ---------- */
+.carte {
+  position: relative;      /* repère pour les boutons en absolute */
+  max-width: 900px;        /* l'image se redimensionne, les % suivent */
+  margin: 0 auto;
+}
+
+.carte img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Points cliquables ---------- */
+.point {
+  position: absolute;
+  width: 40px;             /* zone tactile confortable */
+  height: 40px;
+  transform: translate(-50%, -50%); /* centre le bouton sur (x, y) */
+  background: transparent; /* invisible : la feuille est déjà dans l'image */
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.point:hover,
+.point:focus-visible {
+  border-color: #2e7d32;   /* halo visible au survol et au clavier */
+  background: rgba(46, 125, 50, 0.15);
+}
+
+/* ---------- Modale ---------- */
+dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-width: 460px;
+  width: 90%;
+  max-height: 85vh;        /* la modale ne dépasse jamais l'écran */
+  overflow-y: auto;        /* et défile si le contenu est long */
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+dialog h2 { margin-top: 0; }
+
+dialog h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.95rem;
+  color: #2e7d32;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+dialog p { margin: 0; }
+
+.liste-personnes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste-personnes li { margin: 0.25rem 0; }
+
+.liste-personnes a { color: inherit; }
+
+#modale-fermer { margin-top: 1.25rem; }
+
+#message-erreur { color: #b00020; text-align: center; }

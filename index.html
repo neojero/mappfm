@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte des implantations – Grand Est</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Nos implantations en Grand Est</h1>
+
+    <!-- Conteneur : sert de repère (position: relative) pour les boutons -->
+    <div class="carte" id="carte">
+      <img src="CartePFM.png"
+           alt="Carte de la région Grand Est avec les implantations">
+      <!-- Les boutons sont générés par script.js à partir de lieux.json -->
+    </div>
+
+    <p id="message-erreur" role="alert" hidden></p>
+  </main>
+
+  <!-- Modale native : showModal() gère Échap, focus et fond assombri -->
+  <dialog id="modale" aria-labelledby="modale-titre">
+    <h2 id="modale-titre"></h2>
+
+    <h3>Adresse</h3>
+    <p id="modale-adresse"></p>
+
+    <!-- Les blocs de rôles (responsable, assistance…) sont générés par script.js -->
+    <div id="modale-roles"></div>
+
+    <button type="button" id="modale-fermer">Fermer</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Dossier de publication généré par le workflow
+_site/
+
+# Dépendances et journaux
+node_modules/
+npm-debug.log*
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,66 @@
+# Workflow : vérifier puis déployer le site sur GitHub Pages.
+#
+# - Sur une Pull Request : on VÉRIFIE seulement (CI), on ne publie pas.
+# - Sur un push vers main : on vérifie, PUIS on publie (CD).
+# - À la demande : bouton « Run workflow » dans l'onglet Actions.
+
+name: Vérifier et déployer sur GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Permissions minimales par défaut : lecture seule du code.
+# Le job de déploiement demande des droits supplémentaires, lui seul.
+permissions:
+  contents: read
+
+# Un seul déploiement à la fois. On n'annule pas celui en cours,
+# pour ne jamais laisser une publication à moitié terminée.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # ---------- Job 1 : vérifier et préparer le site ----------
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v6
+
+      # Node est déjà installé sur ubuntu-latest : pas besoin de setup-node.
+      - name: Vérifier lieux.json
+        run: node scripts/verifier-lieux.js
+
+      # On ne publie que les fichiers du site (pas les scripts, le README,
+      # ni l'outil de repérage qui est un outil de développement).
+      - name: Préparer le dossier de publication
+        run: |
+          mkdir _site
+          cp index.html style.css script.js lieux.json CartePFM.png _site/
+
+      - name: Envoyer le site comme artefact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # ---------- Job 2 : publier (jamais sur une Pull Request) ----------
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write      # autorise la publication sur Pages
+      id-token: write   # prouve que la publication vient bien de ce workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

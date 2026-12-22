@@ -1,0 +1,257 @@
+[
+  {
+    "id": "charleville",
+    "nom": "Charleville",
+    "type": "principal",
+    "x": 27.8,
+    "y": 12.9,
+    "adresse": "1 rue Exemple, 08000 Charleville-Mézières",
+    "responsablesFormation": [
+      {
+        "prenom": "Alice",
+        "nom": "MARTIN",
+        "email": "alice.martin@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Julie",
+        "nom": "BERNARD",
+        "email": "julie.bernard@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Paul",
+        "nom": "DUBOIS",
+        "email": "paul.dubois@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Marc",
+        "nom": "THOMAS",
+        "email": "marc.thomas@exemple.fr"
+      },
+      {
+        "prenom": "Sophie",
+        "nom": "ROBERT",
+        "email": "sophie.robert@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "reims",
+    "nom": "Reims",
+    "type": "principal",
+    "x": 13.9,
+    "y": 34.6,
+    "adresse": "2 rue Exemple, 51100 Reims",
+    "responsablesFormation": [
+      {
+        "prenom": "Karim",
+        "nom": "PETIT",
+        "email": "karim.petit@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Léa",
+        "nom": "DURAND",
+        "email": "lea.durand@exemple.fr"
+      },
+      {
+        "prenom": "Nina",
+        "nom": "LEROY",
+        "email": "nina.leroy@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Hugo",
+        "nom": "MOREAU",
+        "email": "hugo.moreau@exemple.fr"
+      },
+      {
+        "prenom": "Camille",
+        "nom": "SIMON",
+        "email": "camille.simon@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Éric",
+        "nom": "LAURENT",
+        "email": "eric.laurent@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "metz",
+    "nom": "Metz",
+    "type": "principal",
+    "x": 60.9,
+    "y": 35.1,
+    "adresse": "3 rue Exemple, 57000 Metz",
+    "responsablesFormation": [
+      {
+        "prenom": "Claire",
+        "nom": "LEFEBVRE",
+        "email": "claire.lefebvre@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Anaïs",
+        "nom": "MICHEL",
+        "email": "anaïs.michel@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Louis",
+        "nom": "GARCIA",
+        "email": "louis.garcia@exemple.fr"
+      },
+      {
+        "prenom": "Emma",
+        "nom": "DAVID",
+        "email": "emma.david@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Yann",
+        "nom": "BERTRAND",
+        "email": "yann.bertrand@exemple.fr"
+      },
+      {
+        "prenom": "Sarah",
+        "nom": "ROUX",
+        "email": "sarah.roux@exemple.fr"
+      },
+      {
+        "prenom": "Tom",
+        "nom": "VINCENT",
+        "email": "tom.vincent@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "nancy",
+    "nom": "Nancy",
+    "type": "principal",
+    "x": 60.4,
+    "y": 52.8,
+    "adresse": "4 rue Exemple, 54000 Nancy",
+    "responsablesFormation": [
+      {
+        "prenom": "Thomas",
+        "nom": "FOURNIER",
+        "email": "thomas.fournier@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Manon",
+        "nom": "GIRARD",
+        "email": "manon.girard@exemple.fr"
+      },
+      {
+        "prenom": "Inès",
+        "nom": "BONNET",
+        "email": "ines.bonnet@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Lucas",
+        "nom": "DUPONT",
+        "email": "lucas.dupont@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Clara",
+        "nom": "LAMBERT",
+        "email": "clara.lambert@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "strasbourg",
+    "nom": "Strasbourg",
+    "type": "principal",
+    "x": 92.7,
+    "y": 54.9,
+    "adresse": "5 rue Exemple, 67000 Strasbourg",
+    "responsablesFormation": [
+      {
+        "prenom": "Nadia",
+        "nom": "FONTAINE",
+        "email": "nadia.fontaine@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Laura",
+        "nom": "ROUSSEAU",
+        "email": "laura.rousseau@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Antoine",
+        "nom": "BLANC",
+        "email": "antoine.blanc@exemple.fr"
+      },
+      {
+        "prenom": "Julien",
+        "nom": "GUERIN",
+        "email": "julien.guerin@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Pierre",
+        "nom": "MULLER",
+        "email": "pierre.muller@exemple.fr"
+      },
+      {
+        "prenom": "Eva",
+        "nom": "HENRY",
+        "email": "eva.henry@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "epinal",
+    "nom": "Épinal",
+    "type": "secondaire",
+    "x": 62.2,
+    "y": 74.3,
+    "adresse": "6 rue Exemple, 88000 Épinal",
+    "responsablesFormation": [
+      {
+        "prenom": "David",
+        "nom": "PERRIN",
+        "email": "david.perrin@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Chloé",
+        "nom": "MOREL",
+        "email": "chloe.morel@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [],
+    "formateursMetiers": [
+      {
+        "prenom": "Samir",
+        "nom": "CLEMENT",
+        "email": "samir.clement@exemple.fr"
+      }
+    ]
+  }
+]
