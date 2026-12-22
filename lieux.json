@@ -225,32 +225,350 @@
     ]
   },
   {
-    "id": "epinal",
-    "nom": "Centre d'Epinal Golbey",
-    "type": "secondaire",
-    "x": 62.2,
-    "y": 74.3,
-    "adresse": "route des Forges, 88198 GOLBEY",
+    "id": "verdun",
+    "nom": "Centre de Verdun",
+    "type": "principal",
+    "x": 41.8,
+    "y": 35.5,
+    "adresse": "16 avenue du Président Kennedy, 55100 VERDUN",
     "responsablesFormation": [
       {
-        "prenom": "David",
-        "nom": "PERRIN",
-        "email": "david.perrin@exemple.fr"
+        "prenom": "Isabelle",
+        "nom": "CHEVALIER",
+        "email": "isabelle.chevalier@exemple.fr"
       }
     ],
-    "assistantesFormation": [
+    "assistancesFormation": [
       {
-        "prenom": "Chloé",
-        "nom": "MOREL",
-        "email": "chloe.morel@exemple.fr"
+        "prenom": "Lucie",
+        "nom": "FRANCOIS",
+        "email": "lucie.francois@exemple.fr"
+      },
+      {
+        "prenom": "Margaux",
+        "nom": "LEGRAND",
+        "email": "margaux.legrand@exemple.fr"
       }
     ],
-    "formateursAccompagnateurs": [],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Adrien",
+        "nom": "GARNIER",
+        "email": "adrien.garnier@exemple.fr"
+      }
+    ],
     "formateursMetiers": [
       {
-        "prenom": "Samir",
+        "prenom": "Quentin",
+        "nom": "FAURE",
+        "email": "quentin.faure@exemple.fr"
+      },
+      {
+        "prenom": "Alicia",
+        "nom": "ROUSSEL",
+        "email": "alicia.roussel@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "thionville",
+    "nom": "Centre de Thionville Yutz",
+    "type": "principal",
+    "x": 60.9,
+    "y": 27.5,
+    "adresse": "route d Illange, 57974 YUTZ",
+    "responsablesFormation": [
+      {
+        "prenom": "Franck",
+        "nom": "MATHIEU",
+        "email": "franck.mathieu@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Pauline",
+        "nom": "MASSON",
+        "email": "pauline.masson@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Romain",
+        "nom": "MARCHAND",
+        "email": "romain.marchand@exemple.fr"
+      },
+      {
+        "prenom": "Léna",
+        "nom": "DUMONT",
+        "email": "lena.dumont@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Axel",
+        "nom": "MEYER",
+        "email": "axel.meyer@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "saint-avold",
+    "nom": "Centre de Saint-Avold",
+    "type": "principal",
+    "x": 70.7,
+    "y": 36.6,
+    "adresse": "96 rue du Général Altmayer, 57500 SAINT-AVOLD",
+    "responsablesFormation": [
+      {
+        "prenom": "Sandrine",
+        "nom": "LOPEZ",
+        "email": "sandrine.lopez@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Océane",
+        "nom": "RIVIERE",
+        "email": "oceane.riviere@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Kevin",
+        "nom": "LUCAS",
+        "email": "kevin.lucas@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Maxime",
+        "nom": "BRUNET",
+        "email": "maxime.brunet@exemple.fr"
+      },
+      {
+        "prenom": "Jade",
+        "nom": "SCHMITT",
+        "email": "jade.schmitt@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "saint-dizier",
+    "nom": "Centre de Saint Dizier",
+    "type": "principal",
+    "x": 32.4,
+    "y": 55.0,
+    "adresse": "avenue du General Giraud, 52100 SAINT-DIZIER",
+    "responsablesFormation": [
+      {
+        "prenom": "Cécile",
+        "nom": "WOLFF",
+        "email": "cecile.wolff@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Elodie",
+        "nom": "ROLLAND",
+        "email": "elodie.rolland@exemple.fr"
+      },
+      {
+        "prenom": "Fanny",
+        "nom": "NOEL",
+        "email": "fanny.noel@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Benoît",
+        "nom": "PICARD",
+        "email": "benoit.picard@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Ludovic",
+        "nom": "COLIN",
+        "email": "ludovic.colin@exemple.fr"
+      },
+      {
+        "prenom": "Mélanie",
+        "nom": "VIDAL",
+        "email": "melanie.vidal@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "troyes",
+    "nom": "Centre de Troyes Pont Ste Marie",
+    "type": "principal",
+    "x": 16.2,
+    "y": 70.4,
+    "adresse": "7 rue Robert Keller, 10150 PONT STE MARIE",
+    "responsablesFormation": [
+      {
+        "prenom": "Stéphane",
+        "nom": "ADAM",
+        "email": "stephane.adam@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Amélie",
+        "nom": "MARTIN",
+        "email": "amelie.martin@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Florian",
+        "nom": "BERNARD",
+        "email": "florian.bernard@exemple.fr"
+      },
+      {
+        "prenom": "Justine",
+        "nom": "DUBOIS",
+        "email": "justine.dubois@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Cédric",
+        "nom": "THOMAS",
+        "email": "cedric.thomas@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "colmar",
+    "nom": "Centre de Colmar",
+    "type": "principal",
+    "x": 81.7,
+    "y": 72.4,
+    "adresse": "1 avenue Joseph Rey, 68000 COLMAR",
+    "responsablesFormation": [
+      {
+        "prenom": "Sylvie",
+        "nom": "SIMON",
+        "email": "sylvie.simon@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Valérie",
+        "nom": "LAURENT",
+        "email": "valerie.laurent@exemple.fr"
+      },
+      {
+        "prenom": "Noémie",
+        "nom": "FOURNIER",
+        "email": "noemie.fournier@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Jérémy",
+        "nom": "GIRARD",
+        "email": "jeremy.girard@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Olivier",
+        "nom": "BONNET",
+        "email": "olivier.bonnet@exemple.fr"
+      },
+      {
+        "prenom": "Lisa",
+        "nom": "DUPONT",
+        "email": "lisa.dupont@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "remiremont",
+    "nom": "Centre de Remiremont",
+    "type": "principal",
+    "x": 69.6,
+    "y": 77.8,
+    "adresse": "26 rue CHARLET, 88211 REMIREMONT",
+    "responsablesFormation": [
+      {
+        "prenom": "Christophe",
+        "nom": "LAMBERT",
+        "email": "christophe.lambert@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Typhaine",
+        "nom": "FONTAINE",
+        "email": "typhaine.fontaine@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Dylan",
+        "nom": "ROUSSEAU",
+        "email": "dylan.rousseau@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Alexandre",
+        "nom": "BLANC",
+        "email": "alexandre.blanc@exemple.fr"
+      }
+    ]
+  },
+  {
+    "id": "mulhouse",
+    "nom": "Centre de Mulhouse",
+    "type": "principal",
+    "x": 86.5,
+    "y": 85.9,
+    "adresse": "rue de l Ecluse, 68200 MULHOUSE",
+    "responsablesFormation": [
+      {
+        "prenom": "Agnès",
+        "nom": "GUERIN",
+        "email": "agnes.guerin@exemple.fr"
+      }
+    ],
+    "assistancesFormation": [
+      {
+        "prenom": "Céline",
+        "nom": "MULLER",
+        "email": "celine.muller@exemple.fr"
+      },
+      {
+        "prenom": "Sofia",
+        "nom": "HENRY",
+        "email": "sofia.henry@exemple.fr"
+      }
+    ],
+    "formateursAccompagnateurs": [
+      {
+        "prenom": "Raphaël",
+        "nom": "PERRIN",
+        "email": "raphael.perrin@exemple.fr"
+      },
+      {
+        "prenom": "Clément",
+        "nom": "MOREL",
+        "email": "clement.morel@exemple.fr"
+      }
+    ],
+    "formateursMetiers": [
+      {
+        "prenom": "Baptiste",
         "nom": "CLEMENT",
-        "email": "samir.clement@exemple.fr"
+        "email": "baptiste.clement@exemple.fr"
+      },
+      {
+        "prenom": "Anna",
+        "nom": "MEYER",
+        "email": "anna.meyer@exemple.fr"
       }
     ]
   }

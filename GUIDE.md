@@ -19,7 +19,7 @@ carte-grand-est/
 ├── index.html                 ← la page (structure)
 ├── style.css                  ← l'apparence
 ├── script.js                  ← le comportement
-├── lieux.json                 ← les données (6 lieux de test, personnes fictives)
+├── lieux.json                 ← les données (17 lieux, personnes fictives)
 ├── CartePFM.png               ← l'image de fond
 ├── outil-reperage.html        ← outil pour relever les coordonnées (non publié)
 ├── scripts/
@@ -112,7 +112,16 @@ Le titre passe au pluriel automatiquement quand la liste contient plus d'une per
 2. Cliquer au centre de la feuille du lieu, puis copier `x` et `y`.
 3. Copier un lieu existant dans `lieux.json`, changer `id`, `nom`, coordonnées, adresse et personnes.
 
-> Les coordonnées des 6 lieux de test sont des **estimations**. Vérifie-les avec l'outil de repérage et corrige-les si un halo n'est pas centré sur sa feuille.
+> Les coordonnées des 17 lieux ont été **mesurées automatiquement** sur l'image (détection des feuilles par leur couleur) puis contrôlées visuellement. Elles sont précises à environ 0,1 %. Si tu remplaces `CartePFM.png` par une autre image, il faudra les relever à nouveau avec l'outil de repérage.
+
+## 6bis. Les 17 lieux et leur type
+
+| Type | Lieux |
+|---|---|
+| `principal` (feuille vert foncé) | Charleville, Reims, Verdun, Thionville, Metz, Saint-Avold, Nancy, Strasbourg, Saint-Dizier, Troyes, Colmar, Remiremont, Mulhouse |
+| `secondaire` (feuille vert clair) | Rethel, Pompey, Saint-Dié, Épinal |
+
+> **Hypothèse à confirmer** : j'ai appelé `principal` / `secondaire` les deux styles de feuilles, faute de connaître leur vrai sens. Ce champ n'est pas encore utilisé à l'affichage : si les noms ne conviennent pas, une simple recherche-remplacement dans `lieux.json` et dans `verifier-lieux.js` (`TYPES_VALIDES`) suffit.
 
 ## 7. Bonnes pratiques appliquées
 
@@ -184,7 +193,7 @@ Il détecte :
 - une clé mal orthographiée (`formateurMetiers` au lieu de `formateursMetiers`) ;
 - une liste de rôle absente ;
 - un `id` en double, un `x` ou `y` hors de 0-100 ;
-- un email absent ou invalide, un prénom ou un nom vide ;
+- un email absent ou invalide (**sans accent**, ex. `anais.michel@…` et non `anaïs.michel@…`), un prénom ou un nom vide ;
 - un fichier du site manquant, **y compris une différence de majuscules** (`cartepfm.png` fonctionne sur Windows ou macOS, mais **pas sur GitHub**).
 
 ### 8.5 Si le déploiement échoue
@@ -205,7 +214,7 @@ Il détecte :
 
 ## 9. Exercices pour progresser
 
-1. Ajouter Colmar avec l'outil de repérage et 2 assistantes.
+1. Ajouter un lieu fictif (par exemple Sarreguemines) avec l'outil de repérage et 2 assistantes.
 2. Vider la liste `formateursMetiers` d'un lieu et vérifier que le bloc disparaît.
 3. Appliquer un style différent selon `type` (principal / secondaire) avec une classe CSS.
 4. Ajouter un nouveau rôle dans `ROLES` (par exemple « Référent handicap ») et un champ dans le JSON.
@@ -217,6 +226,6 @@ Il détecte :
 
 - Convertir l'image en WebP pour l'alléger.
 - Ajouter une liste des lieux à côté de la carte.
-- Compléter les 11 lieux restants.
+- Remplacer les personnes fictives par les vraies données (voir 8.6 pour le RGPD).
 - Activer **Dependabot** (`.github/dependabot.yml`) pour recevoir automatiquement des propositions de mise à jour des actions GitHub utilisées.
 - Protéger la branche `main` (*Settings → Branches*) pour imposer le passage par une Pull Request validée.

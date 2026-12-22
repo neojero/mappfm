@@ -24,7 +24,7 @@ const CLES_ROLES = [
 const CLES_LIEU = ["id", "nom", "type", "x", "y", "adresse", ...CLES_ROLES];
 const CLES_PERSONNE = ["prenom", "nom", "email"];
 const FORMAT_ID = /^[a-z0-9-]+$/;
-const FORMAT_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FORMAT_EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;   // ASCII : pas d'accent dans une adresse
 
 const estTexte = (v) => typeof v === "string" && v.trim() !== "";
 const estPourcentage = (v) => typeof v === "number" && v >= 0 && v <= 100;
