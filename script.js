@@ -9,7 +9,7 @@ const erreur     = document.getElementById("message-erreur");
 // Pour ajouter un rôle : une ligne ici + le champ dans le JSON. Rien d'autre.
 const ROLES = [
   { cle: "responsablesFormation",     singulier: "Responsable de Formation",   pluriel: "Responsables de Formation" },
-  { cle: "assistancesFormation",      singulier: "Assistance de Formation",    pluriel: "Assistances de Formation" },
+  { cle: "assistancesFormation",      singulier: "Assistante de Formation",    pluriel: "Assistances de Formation" },
   { cle: "formateursAccompagnateurs", singulier: "Formateur accompagnateur",   pluriel: "Formateurs accompagnateurs" },
   { cle: "formateursMetiers",         singulier: "Formateur métier",           pluriel: "Formateurs métiers" }
 ];
