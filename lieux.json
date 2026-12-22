@@ -5,7 +5,7 @@
     "type": "principal",
     "x": 27.8,
     "y": 12.9,
-    "adresse": "1 rue Exemple, 08000 Charleville-Mézières",
+    "adresse": "Centre de Charleville Montcy ND rue Gustave Gailly, 08090 MONTCY NOTRE DAME",
     "responsablesFormation": [
       {
         "prenom": "Alice",
@@ -46,7 +46,7 @@
     "type": "principal",
     "x": 13.9,
     "y": 34.6,
-    "adresse": "2 rue Exemple, 51100 Reims",
+    "adresse": "Centre de Reims rue du General Micheler, 51100 REIMS",
     "responsablesFormation": [
       {
         "prenom": "Karim",
@@ -92,7 +92,7 @@
     "type": "principal",
     "x": 60.9,
     "y": 35.1,
-    "adresse": "3 rue Exemple, 57000 Metz",
+    "adresse": "Centre de Metz 6 rue Pierre Boileau, 57000 METZ",
     "responsablesFormation": [
       {
         "prenom": "Claire",
@@ -143,7 +143,7 @@
     "type": "principal",
     "x": 60.4,
     "y": 52.8,
-    "adresse": "4 rue Exemple, 54000 Nancy",
+    "adresse": "Centre de Nancy Laxou 75 boulevard du Maréchal FOCH, 54524 LAXOU",
     "responsablesFormation": [
       {
         "prenom": "Thomas",
@@ -184,7 +184,7 @@
     "type": "principal",
     "x": 92.7,
     "y": 54.9,
-    "adresse": "5 rue Exemple, 67000 Strasbourg",
+    "adresse": "Centre de Strasbourg rue des Corps de Garde, 67089 STRASBOURG",
     "responsablesFormation": [
       {
         "prenom": "Nadia",
@@ -230,7 +230,7 @@
     "type": "secondaire",
     "x": 62.2,
     "y": 74.3,
-    "adresse": "6 rue Exemple, 88000 Épinal",
+    "adresse": "route des Forges, 88198 GOLBEY",
     "responsablesFormation": [
       {
         "prenom": "David",
