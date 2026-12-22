@@ -13,7 +13,7 @@
         "email": "alice.martin@exemple.fr"
       }
     ],
-    "assistancesFormation": [
+    "assistantesFormation": [
       {
         "prenom": "Julie",
         "nom": "BERNARD",
@@ -54,7 +54,7 @@
         "email": "karim.petit@exemple.fr"
       }
     ],
-    "assistancesFormation": [
+    "assistantesFormation": [
       {
         "prenom": "Léa",
         "nom": "DURAND",
@@ -100,7 +100,7 @@
         "email": "claire.lefebvre@exemple.fr"
       }
     ],
-    "assistancesFormation": [
+    "assistantesFormation": [
       {
         "prenom": "Anaïs",
         "nom": "MICHEL",
@@ -151,7 +151,7 @@
         "email": "thomas.fournier@exemple.fr"
       }
     ],
-    "assistancesFormation": [
+    "assistantesFormation": [
       {
         "prenom": "Manon",
         "nom": "GIRARD",
@@ -192,7 +192,7 @@
         "email": "nadia.fontaine@exemple.fr"
       }
     ],
-    "assistancesFormation": [
+    "assistantesFormation": [
       {
         "prenom": "Laura",
         "nom": "ROUSSEAU",
@@ -238,7 +238,7 @@
         "email": "david.perrin@exemple.fr"
       }
     ],
-    "assistancesFormation": [
+    "assistantesFormation": [
       {
         "prenom": "Chloé",
         "nom": "MOREL",
