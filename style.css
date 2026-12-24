@@ -1,8 +1,102 @@
-/* ---------- Page ---------- */
+/* =====================================================================
+   Charte graphique Afpa (document « d'un coup d'œil », mars 2024)
+   Tout part des variables ci-dessous : pour changer une couleur ou une
+   police, on modifie UNE ligne ici, jamais ailleurs dans le fichier.
+   ===================================================================== */
+
+:root {
+  /* Palette primaire : les verts (et le blanc) */
+  --vert-1: #86bc25;   /* Pantone 368  */
+  --vert-2: #9acfb2;   /* Pantone 565  */
+  --vert-3: #c1da94;   /* Pantone 2260 */
+  --vert-4: #dce176;   /* Pantone 2289 */
+  --vert-5: #149b9d;   /* Pantone 2461 */
+  --vert-6: #56baa2;   /* Pantone 4174 */
+  --noir:   #000000;   /* textes uniquement : jamais de fond ni de bulle noirs */
+  --blanc:  #ffffff;
+
+  /* Palette complémentaire : réservée aux bulles posées sur un fond vert */
+  --framboise: #ac145a;   /* Pantone 215 C  */
+  --jaune:     #ffcd00;   /* Pantone 116 C  */
+  --azur:      #407ec9;   /* Pantone 660 C  */
+  --cobalt:    #004c97;   /* Pantone 2945 C */
+  --terre:     #e35205;   /* Pantone 166 C  */
+
+  /* Polices : Rockwell (titres) et Avenir (textes). Ce sont des polices
+     commerciales, non fournies avec le site : si elles ne sont pas
+     installées sur l'appareil, le navigateur prend la suivante de la liste. */
+  --police-titre: Rockwell, "Rockwell Nova", "Roboto Slab", Rokkitt, Georgia, "Times New Roman", serif;
+  --police-texte: Avenir, "Avenir Next", "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
 body {
-  font-family: system-ui, sans-serif;
   margin: 0;
-  padding: 1rem;
+  padding: 1.5rem 1rem 3rem;
+  background: var(--blanc);   /* sur fond blanc : bulles vertes uniquement */
+  color: var(--noir);
+  font-family: var(--police-texte);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 700;
+}
+
+/* Focus clavier : bleu cobalt, visible sur blanc comme sur les verts */
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* =====================================================================
+   Les bulles : un carré dont UN coin reste droit.
+   4 formes de base (feuille, arche, carré arrondi, quart de cercle),
+   qui pivotent par pas de 90° avec --rot.
+   Variables : --c (couleur), --t (taille), --rot (rotation).
+   ===================================================================== */
+.bulle {
+  display: inline-block;
+  flex: none;
+  width: var(--t, 1.1em);
+  height: var(--t, 1.1em);
+  background: var(--c, var(--vert-1));
+  transform: rotate(var(--rot, 0deg));
+}
+.bulle--feuille { border-radius: 50% 50% 50% 0; }
+.bulle--arche   { border-radius: 50% 50% 0 0; }
+.bulle--carre   { border-radius: 32% 32% 32% 0; }
+.bulle--quart   { border-radius: 100% 0 0 0; }
+
+/* ---------- En-tête de la page ---------- */
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  max-width: 900px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Composition à trois bulles, de tailles différentes (règle de la charte) */
+.composition {
+  position: relative;
+  flex: none;
+  width: 6.25rem;
+  height: 6.25rem;
+}
+.composition .bulle { position: absolute; }
+
+.entete h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.6rem, 4.2vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.intro {
+  margin: 0;
+  max-width: 55ch;
+  font-size: 1.05rem;
 }
 
 /* ---------- Carte ---------- */
@@ -21,47 +115,110 @@ body {
 /* ---------- Points cliquables ---------- */
 .point {
   position: absolute;
-  width: 40px;             /* zone tactile confortable */
-  height: 40px;
+  /* La zone suit la taille de la carte : 40 px au maximum, mais elle rétrécit
+     avec l'image pour que deux points voisins ne se chevauchent pas. */
+  width: clamp(22px, 5%, 40px);   /* 5 % de la largeur de la carte */
+  aspect-ratio: 1;                /* toujours un cercle */
   transform: translate(-50%, -50%); /* centre le bouton sur (x, y) */
   background: transparent; /* invisible : la feuille est déjà dans l'image */
-  border: 2px solid transparent;
+  border: 3px solid transparent;
   border-radius: 50%;
   cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
 }
 
 .point:hover,
 .point:focus-visible {
-  border-color: #2e7d32;   /* halo visible au survol et au clavier */
-  background: rgba(46, 125, 50, 0.15);
+  border-color: var(--cobalt);
+  background: rgba(0, 76, 151, 0.12);
+  outline: none;           /* le halo cobalt remplace l'outline */
 }
 
 /* ---------- Modale ---------- */
 dialog {
-  border: none;
-  border-radius: 12px;
-  padding: 1.5rem;
-  max-width: 460px;
-  width: 90%;
-  max-height: 85vh;        /* la modale ne dépasse jamais l'écran */
-  overflow-y: auto;        /* et défile si le contenu est long */
+  width: min(32rem, calc(100% - 2rem));
+  max-height: min(88dvh, 42rem);
+  padding: 0;
+  border: 0;
+  border-radius: 28px 28px 28px 0;     /* forme « bulle de dialogue » */
+  overflow: auto;
+  background: var(--blanc);
+  color: var(--noir);
 }
 
+dialog[open] {
+  animation: ouverture 0.18s ease-out;
+}
+
+@keyframes ouverture {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Voile vert clair derrière la modale (pas de noir) */
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(193, 218, 148, 0.82);
+  backdrop-filter: blur(3px);
 }
 
-dialog h2 { margin-top: 0; }
-
-dialog h3 {
-  margin: 1rem 0 0.25rem;
-  font-size: 0.95rem;
-  color: #2e7d32;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+/* Cartouche : fond d'une couleur primaire, donc bulles complémentaires permises */
+.modale-entete {
+  position: sticky;        /* reste visible quand la modale défile */
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding: 0.9rem 1.25rem 0.9rem 1.5rem;
+  background: var(--vert-2);
 }
 
-dialog p { margin: 0; }
+.modale-entete h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.modale-deco {
+  position: relative;
+  flex: none;
+  width: 3.4rem;
+  height: 2.6rem;
+}
+.modale-deco .bulle { position: absolute; }
+
+.bouton-fermer {
+  flex: none;
+  padding: 0.45rem 1rem;
+  border: 0;
+  border-radius: 1rem 1rem 1rem 0;
+  background: var(--blanc);
+  color: var(--noir);
+  font: 600 0.95rem var(--police-texte);
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+.bouton-fermer:hover { background: var(--vert-1); }
+
+.modale-corps {
+  padding: 0.5rem 1.5rem 1.75rem;
+}
+
+.modale-corps section { margin-top: 1.25rem; }
+
+.modale-corps h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.modale-corps p { margin: 0; }
 
 .liste-personnes {
   list-style: none;
@@ -69,10 +226,43 @@ dialog p { margin: 0; }
   padding: 0;
 }
 
-.liste-personnes li { margin: 0.25rem 0; }
+.liste-personnes li {
+  display: flex;
+  flex-direction: column;
+  margin: 0.55rem 0;
+}
 
-.liste-personnes a { color: inherit; }
+.personne-nom { font-weight: 600; }
 
-#modale-fermer { margin-top: 1.25rem; }
+.liste-personnes a {
+  width: fit-content;
+  color: var(--noir);
+  text-decoration: underline;
+  text-decoration-color: var(--vert-5);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.liste-personnes a:hover { background: var(--vert-3); }
 
-#message-erreur { color: #b00020; text-align: center; }
+/* ---------- Message d'erreur ---------- */
+#message-erreur {
+  max-width: 900px;
+  margin: 1rem auto 0;
+  color: var(--framboise);
+  text-align: center;
+}
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 560px) {
+  .entete { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .composition { width: 4.75rem; height: 4.75rem; }
+  .modale-deco { display: none; }
+  .modale-entete h2 { font-size: 1.4rem; }
+}
+
+/* Respect de la préférence « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] { animation: none; }
+  .point, .bouton-fermer { transition: none; }
+}

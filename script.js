@@ -6,21 +6,39 @@ const erreur     = document.getElementById("message-erreur");
 
 // ---------- 2. Les rôles à afficher ----------
 // "cle" = nom du champ dans lieux.json. L'ordre ici = l'ordre dans la modale.
-// Pour ajouter un rôle : une ligne ici + le champ dans le JSON. Rien d'autre.
+// "forme", "couleur" et "rotation" décrivent la bulle (charte Afpa) placée
+// devant le titre. Pour ajouter un rôle : une ligne ici + le champ dans le JSON.
 const ROLES = [
-  { cle: "responsablesFormation",     singulier: "Responsable de Formation",   pluriel: "Responsables de Formation" },
-  { cle: "assistantesFormation",      singulier: "Assistante de Formation",    pluriel: "Assistantes de Formation" },
-  { cle: "formateursMetiers",         singulier: "Formateur métier",           pluriel: "Formateurs métiers" },
-  { cle: "formateursAccompagnateurs", singulier: "Formateur accompagnateur",   pluriel: "Formateurs accompagnateurs" }
+  { cle: "responsablesFormation",     singulier: "Responsable de Formation",   pluriel: "Responsables de Formation",
+    forme: "feuille", couleur: "vert-5", rotation: 0 },
+  { cle: "assistancesFormation",      singulier: "Assistance de Formation",    pluriel: "Assistances de Formation",
+    forme: "arche",   couleur: "vert-6", rotation: 0 },
+  { cle: "formateursAccompagnateurs", singulier: "Formateur accompagnateur",   pluriel: "Formateurs accompagnateurs",
+    forme: "carre",   couleur: "vert-2", rotation: 0 },
+  { cle: "formateursMetiers",         singulier: "Formateur métier",           pluriel: "Formateurs métiers",
+    forme: "feuille", couleur: "vert-1", rotation: 180 }
 ];
+
+// ---------- 2bis. Créer une bulle décorative ----------
+// Les couleurs sont des variables CSS (voir style.css) : on n'écrit jamais
+// de code couleur dans le JavaScript.
+function creerBulle(role) {
+  const bulle = document.createElement("span");
+  bulle.className = "bulle bulle--" + role.forme;
+  bulle.style.setProperty("--c", "var(--" + role.couleur + ")");
+  bulle.style.setProperty("--rot", role.rotation + "deg");
+  bulle.setAttribute("aria-hidden", "true");   // purement décoratif
+  return bulle;
+}
 
 // ---------- 3. Construire un bloc de rôle (titre + liste de personnes) ----------
 function creerBlocRole(role, personnes) {
   const bloc = document.createElement("section");
 
   const titre = document.createElement("h3");
+  titre.appendChild(creerBulle(role));
   // Singulier s'il y a une seule personne, pluriel sinon
-  titre.textContent = personnes.length > 1 ? role.pluriel : role.singulier;
+  titre.append(personnes.length > 1 ? role.pluriel : role.singulier);
   bloc.appendChild(titre);
 
   const liste = document.createElement("ul");
@@ -28,7 +46,11 @@ function creerBlocRole(role, personnes) {
 
   personnes.forEach((personne) => {
     const ligne = document.createElement("li");
-    ligne.append(personne.prenom + " " + personne.nom + " – ");
+
+    const nom = document.createElement("span");
+    nom.className = "personne-nom";
+    nom.textContent = personne.prenom + " " + personne.nom;
+    ligne.appendChild(nom);
 
     const lien = document.createElement("a");
     lien.href = "mailto:" + personne.email;
