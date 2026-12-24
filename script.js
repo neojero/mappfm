@@ -11,7 +11,7 @@ const erreur     = document.getElementById("message-erreur");
 const ROLES = [
   { cle: "responsablesFormation",     singulier: "Responsable de Formation",   pluriel: "Responsables de Formation",
     forme: "feuille", couleur: "vert-5", rotation: 0 },
-  { cle: "assistancesFormation",      singulier: "Assistance de Formation",    pluriel: "Assistances de Formation",
+  { cle: "assistantesFormation",      singulier: "Assistante de Formation",    pluriel: "Assistantes de Formation",
     forme: "arche",   couleur: "vert-6", rotation: 0 },
   { cle: "formateursAccompagnateurs", singulier: "Formateur accompagnateur",   pluriel: "Formateurs accompagnateurs",
     forme: "carre",   couleur: "vert-2", rotation: 0 },
@@ -94,23 +94,69 @@ function creerPoint(lieu) {
   carte.appendChild(bouton);
 }
 
-// ---------- 6. Charger le JSON puis tout afficher ----------
+// ---------- 6. Afficher la liste des formations ----------
+function afficherFormations(formations) {
+  const liste = document.getElementById("liste-formations");
+
+  // On trie une COPIE ([...formations]) : on ne modifie pas les données d'origine.
+  const triees = [...formations].sort((a, b) =>
+    a.trigramme.localeCompare(b.trigramme, "fr"));
+
+  triees.forEach((formation) => {
+    const ligne = document.createElement("li");
+
+    const trigramme = document.createElement("span");
+    trigramme.className = "trigramme";
+    trigramme.textContent = formation.trigramme;
+
+    const nom = document.createElement("span");
+    nom.className = "formation-nom";
+    nom.textContent = formation.nom;
+
+    ligne.append(trigramme, nom);
+    liste.appendChild(ligne);
+  });
+}
+
+// ---------- 7. Charger les données ----------
+async function chargerJSON(fichier) {
+  const reponse = await fetch(fichier);
+  if (!reponse.ok) throw new Error(fichier + " : HTTP " + reponse.status);
+  return reponse.json();
+}
+
+async function initCarte() {
+  const lieux = await chargerJSON("lieux.json");
+  lieux.forEach(creerPoint);
+}
+
+async function initFormations() {
+  afficherFormations(await chargerJSON("formations.json"));
+}
+
 async function init() {
-  try {
-    const reponse = await fetch("lieux.json");
-    if (!reponse.ok) throw new Error("HTTP " + reponse.status);
-    const lieux = await reponse.json();
-    lieux.forEach(creerPoint);
-  } catch (e) {
+  // allSettled : les deux chargements se font en parallèle, et si l'un échoue
+  // l'autre s'affiche quand même (la carte reste utilisable sans la liste).
+  const fichiers = ["lieux.json", "formations.json"];
+  const resultats = await Promise.allSettled([initCarte(), initFormations()]);
+
+  const echecs = [];
+  resultats.forEach((resultat, i) => {
+    if (resultat.status === "rejected") {
+      echecs.push(fichiers[i]);
+      console.error(resultat.reason);
+    }
+  });
+
+  if (echecs.length > 0) {
     erreur.hidden = false;
     erreur.textContent =
-      "Impossible de charger lieux.json. Ouvre la page via un serveur local " +
-      "(voir le guide), pas en double-cliquant sur le fichier.";
-    console.error(e);
+      "Impossible de charger : " + echecs.join(", ") + ". Ouvre la page via " +
+      "un serveur local (voir le guide), pas en double-cliquant sur le fichier.";
   }
 }
 
-// ---------- 7. Fermeture de la modale ----------
+// ---------- 8. Fermeture de la modale ----------
 document.getElementById("modale-fermer")
         .addEventListener("click", () => modale.close());
 

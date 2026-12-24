@@ -12,6 +12,8 @@ Afficher une image fixe de la région Grand Est. Au clic sur un point, une modal
 
 Pour chaque personne : **prénom, nom, email** (cliquable).
 
+À droite de la carte, une colonne liste les **formations proposées** : le trigramme (3 lettres) suivi du nom complet, triées par trigramme.
+
 ## 2. Structure du projet
 
 ```
@@ -19,7 +21,8 @@ carte-grand-est/
 ├── index.html                 ← la page (structure)
 ├── style.css                  ← l'apparence
 ├── script.js                  ← le comportement
-├── lieux.json                 ← les données (17 lieux, personnes fictives)
+├── lieux.json                 ← les données des lieux (17 lieux, personnes fictives)
+├── formations.json            ← la liste des formations (9 exemples fictifs)
 ├── CartePFM.png               ← l'image de fond
 ├── outil-reperage.html        ← outil pour relever les coordonnées (non publié)
 ├── scripts/
@@ -123,6 +126,83 @@ Le titre passe au pluriel automatiquement quand la liste contient plus d'une per
 
 > **Hypothèse à confirmer** : j'ai appelé `principal` / `secondaire` les deux styles de feuilles, faute de connaître leur vrai sens. Ce champ n'est pas encore utilisé à l'affichage : si les noms ne conviennent pas, une simple recherche-remplacement dans `lieux.json` et dans `verifier-lieux.js` (`TYPES_VALIDES`) suffit.
 
+## 6ter. La liste des formations et la mise en page 80 % / 20 %
+
+### Les données : `formations.json`
+
+```json
+[
+  { "trigramme": "DWM", "nom": "Développeur web et web mobile" },
+  { "trigramme": "CDA", "nom": "Concepteur développeur d'applications" }
+]
+```
+
+- Le **trigramme** : exactement 3 lettres majuscules sans accent, **unique**.
+- Le **nom** : texte complet, non vide, unique.
+- L'ordre dans le fichier n'a pas d'importance : le site **trie par trigramme**.
+- Les 9 formations actuelles sont des **exemples fictifs** à remplacer.
+
+### Les deux colonnes avec CSS Grid
+
+```css
+.contenu {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+}
+```
+
+- **`4fr` et `1fr`** : l'unité `fr` répartit l'espace en « parts ». 4 parts + 1 part = 5 parts, donc 80 % / 20 %. Mesuré dans un navigateur : **80,0 % / 20,0 % à toutes les largeurs**, de 320 à 1920 px.
+- **`minmax(0, …)`** : sans cela, un long mot pourrait élargir la colonne et casser le 80/20. Avec `0` comme minimum, les proportions restent exactes.
+- **`clamp(0.5rem, 2vw, 1.5rem)`** : l'espace entre les colonnes diminue avec l'écran (de 1,5 rem à 0,5 rem) pour en laisser le plus possible au contenu.
+- **Aucun seuil d'écran** : les deux colonnes sont côte à côte en permanence, y compris sur téléphone.
+
+### Ce que cela implique sur petit écran
+
+Garder un 80/20 strict sur un téléphone a un prix, que j'ai mesuré :
+
+| Largeur | Colonne de la liste | Largeur de la carte | Formations visibles sans défiler |
+|---|---|---|---|
+| 390 px | 70 px | 280 px | 1 sur 9 |
+| 768 px | 144 px | 577 px | 8 sur 9 |
+| 1280 px | 245 px | 979 px | 9 sur 9 |
+
+- La liste a **la hauteur de la carte** (voir ci-dessous). Plus la carte rétrécit, moins il reste de place pour la liste : elle défile davantage.
+- Sous 360 px, la colonne de 20 % est trop étroite pour un confort de lecture (un texte peut déborder à 320 px).
+
+### Les trois niveaux d'adaptation de la liste
+
+La liste s'adapte à **la largeur de sa colonne** (*container query*) et non à celle de l'écran :
+
+| Largeur de la colonne | Disposition |
+|---|---|
+| plus de 15 rem (environ 240 px) | trigramme et nom **côte à côte** |
+| de 9 à 15 rem | trigramme **au-dessus** du nom, qui utilise toute la largeur |
+| moins de 9 rem (environ 144 px) | texte réduit, bulle du titre masquée, **coupure des mots avec trait d'union** (`hyphens: auto`) |
+
+### Deux techniques à retenir
+
+**1. La liste fait la hauteur de la carte et défile dans sa colonne.** Une liste de 40 formations ne doit pas allonger toute la page. Le contenu de la colonne est donc en `position: absolute; inset: 0` : il ne peut plus agrandir la ligne, c'est la carte qui impose la hauteur. La liste reçoit `overflow-y: auto`, et `min-height: 0` (indispensable en flexbox pour que le défilement fonctionne). L'attribut `tabindex="0"` permet de la faire défiler au clavier.
+
+**2. La liste s'adapte à SA largeur, pas à celle de l'écran** (*container query*) :
+
+```css
+.formations { container-type: inline-size; }
+
+@container (max-width: 15rem) {
+  .liste-formations li { flex-direction: column; }   /* trigramme au-dessus du nom */
+}
+```
+
+Sans cela, à 1000 px, la colonne ne fait que 190 px : côte à côte, les mots étaient coupés au milieu (« développeu/r »).
+
+### Le JavaScript
+
+- `chargerJSON(fichier)` est réutilisée pour les deux fichiers (principe DRY).
+- `Promise.allSettled` charge `lieux.json` et `formations.json` **en parallèle**. Si l'un échoue, l'autre s'affiche quand même : sans `formations.json`, la carte reste utilisable (testé).
+- `[...formations].sort(...)` trie une **copie** : on ne modifie jamais les données d'origine.
+- `localeCompare(…, "fr")` trie selon les règles de la langue.
+
 ## 7. Bonnes pratiques appliquées
 
 | Pratique | Où |
@@ -137,7 +217,9 @@ Le titre passe au pluriel automatiquement quand la liste contient plus d'une per
 | Modale qui défile si elle est longue | `dialog { overflow-y: auto }` |
 | Zone tactile de 22 à 40 px, proportionnelle à la carte | `.point` |
 | Focus visible au clavier (halo cobalt) | `.point:focus-visible` |
-| Gestion d'erreur si le JSON ne charge pas | `init()` |
+| Gestion d'erreur si un JSON ne charge pas (l'autre s'affiche) | `init()` |
+| Mise en page à deux colonnes (`fr`, `clamp`, container query) | `.contenu`, `@container` |
+| Liste défilable accessible au clavier | `tabindex="0"` |
 
 ## 8. Charte graphique Afpa
 
@@ -159,7 +241,7 @@ Partout ailleurs, on écrit `var(--vert-1)` et jamais `#86bc25`. Si la charte é
 
 | Variable | Valeur | Rôle sur le site |
 |---|---|---|
-| `--vert-1` à `--vert-6` | palette primaire | Bulles, cartouche, ombre de la modale |
+| `--vert-1` à `--vert-6` | palette primaire | Bulles, cartouche, survol du bouton « Fermer » |
 | `--noir` | `#000000` | **Textes uniquement** |
 | `--blanc` | `#ffffff` | Fonds de page et de modale |
 | `--jaune` | `#ffcd00` | Bulle du cartouche (sur fond vert) |
@@ -220,9 +302,9 @@ Autres points : focus clavier toujours visible, animation d'ouverture désactiv�
 
 ### 8.6 La taille des zones cliquables
 
-La zone de chaque point vaut **5 % de la largeur de la carte, entre 22 et 40 px** (`clamp(22px, 5%, 40px)`). Sur un téléphone, la carte rétrécit : avec des zones fixes de 40 px, 11 paires de points voisins se chevauchaient (Metz et Thionville de 17 px). Avec cette règle, il n'y a plus de chevauchement dès 390 px de large.
+La zone de chaque point vaut **5 % de la largeur de la carte, entre 22 et 40 px** (`clamp(22px, 5%, 40px)`). Sur un téléphone, la carte rétrécit : avec des zones fixes de 40 px, 11 paires de points voisins se chevauchaient (Metz et Thionville de 17 px). Avec cette règle, les chevauchements disparaissent presque entièrement sur petit écran (voir la limite ci-dessous).
 
-> **Limite restante** : sur les très petits écrans (320 à 360 px), Metz/Thionville et Nancy/Pompey se touchent encore sur 1 à 4 px. Une solution plus robuste serait de rendre la carte défilable horizontalement sur mobile.
+> **Limite restante** : la carte occupe 80 % de la largeur, donc sur un téléphone elle est petite (280 px à 390 px d'écran). Les zones se touchent alors encore, de 3 à 5 px pour Metz/Thionville et Nancy/Pompey (mesuré à 390 px, aucun chevauchement dès 480 px). Une solution robuste : rendre **la colonne de la carte défilable horizontalement** sur petit écran, avec une carte de largeur minimale, la liste restant visible à droite.
 
 ### 8.7 Ce qui n'est pas fait
 
@@ -268,7 +350,9 @@ Résultat : tu modifies `lieux.json`, tu fais un push, et une à deux minutes pl
 | `needs: build` | Le déploiement n'a lieu **que si** `build` a réussi |
 | `if: github.event_name != 'pull_request'` | Une Pull Request est vérifiée, jamais publiée |
 
-Le dossier `_site/` ne contient que les 5 fichiers du site. Les scripts, le README et `outil-reperage.html` ne sont **pas** publiés.
+Le dossier `_site/` ne contient que les 6 fichiers du site (`index.html`, `style.css`, `script.js`, `lieux.json`, `formations.json`, `CartePFM.png`). Les scripts, le README et `outil-reperage.html` ne sont **pas** publiés.
+
+> **À retenir** : la liste est écrite dans la commande `cp` du workflow. Tout **nouveau fichier** nécessaire au site (une police, un logo, un nouveau JSON…) doit y être ajouté, sinon il fonctionne en local mais **manque en ligne**.
 
 ### 9.4 Le script de vérification
 
@@ -280,11 +364,12 @@ node scripts/verifier-lieux.js
 
 Il détecte :
 
-- un JSON cassé (virgule en trop ou manquante) ;
+- un JSON cassé (virgule en trop ou manquante) ou un fichier de données introuvable ;
 - une clé mal orthographiée (`formateurMetiers` au lieu de `formateursMetiers`) ;
 - une liste de rôle absente ;
 - un `id` en double, un `x` ou `y` hors de 0-100 ;
 - un email absent ou invalide (**sans accent**, ex. `anais.michel@…` et non `anaïs.michel@…`), un prénom ou un nom vide ;
+- dans `formations.json` : un trigramme qui n'a pas exactement 3 majuscules sans accent, un trigramme ou un nom en double, un nom vide, une clé mal orthographiée ;
 - un fichier du site manquant, **y compris une différence de majuscules** (`cartepfm.png` fonctionne sur Windows ou macOS, mais **pas sur GitHub**).
 
 ### 9.5 Si le déploiement échoue
@@ -295,6 +380,7 @@ Il détecte :
 | `Get Pages site failed` ou erreur 404 au déploiement | Pages n'est pas réglé sur **GitHub Actions** (étape 3) |
 | Site en ligne mais carte sans points | `lieux.json` introuvable : vérifie le nom et la casse |
 | Image absente | `CartePFM.png` : casse différente entre le fichier et `index.html` |
+| Site en ligne mais liste des formations vide | `formations.json` absent de la commande `cp` du workflow |
 | Ancienne version affichée | Vide le cache (Ctrl+Maj+R), puis vérifie l'onglet *Actions* |
 
 ### 9.6 Sécurité et données
@@ -315,10 +401,13 @@ Il détecte :
 8. Changer la couleur de la bulle « Assistance de Formation » en modifiant **une seule valeur** dans `ROLES` (`couleur: "vert-1"`).
 9. Créer une nouvelle composition de 2 bulles dans l'en-tête en jouant sur `--rot`, `--t` et `--c`.
 10. Passer une couleur de la palette complémentaire (par exemple `--framboise`) sur la bulle du cartouche et vérifier le contraste du texte.
+11. Ajouter 30 formations à `formations.json` et observer la liste défiler dans sa colonne.
+12. Changer le rapport des colonnes de 80/20 à 70/30 en modifiant **deux chiffres** dans `grid-template-columns`, et observer les trois niveaux d'adaptation de la liste.
 
 ## 11. Étapes suivantes possibles
 
-- Rendre la carte défilable sur mobile (voir 8.6).
+- **Relier les formations aux lieux** (niveau B) : ajouter `"formations": ["DWM", "CDA"]` à chaque lieu, les afficher dans la modale, puis permettre de cliquer sur une formation pour mettre en évidence les sites qui la proposent. Le script de vérification contrôlerait que chaque trigramme cité existe dans `formations.json`.
+- Rendre la colonne de la carte défilable horizontalement sur petit écran (voir 8.6) : cartes lisibles et zones sans chevauchement, la liste restant à droite.
 - Ajouter les vraies polices Rockwell et Avenir si Afpa fournit la licence web.
 - Convertir l'image en WebP pour l'alléger.
 - Ajouter une liste des lieux à côté de la carte.

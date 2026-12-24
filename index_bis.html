@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte des implantations – Grand Est</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="entete">
+      <!-- Décor : composition à trois bulles (aria-hidden = ignoré des lecteurs d'écran) -->
+      <div class="composition" aria-hidden="true">
+        <span class="bulle bulle--feuille" style="--c: var(--vert-5); --t: 3.6rem; left: 0; top: 0;"></span>
+      </div>
+      <div>
+        <h1>AFPA - PFM Grand Est</h1>
+        <p class="intro">Cliquez sur une feuille de la carte pour afficher coordonnées et contacts du tiers-lieux.</p>
+      </div>
+    </header>
+
+    <!-- Conteneur : sert de repère (position: relative) pour les boutons -->
+    <div class="carte" id="carte">
+      <img src="CartePFM.png"
+           alt="Carte de la région Grand Est avec les implantations">
+      <!-- Les boutons sont générés par script.js à partir de lieux.json -->
+    </div>
+
+    <p id="message-erreur" role="alert" hidden></p>
+  </main>
+
+  <!-- Modale native : showModal() gère Échap, focus et fond voilé -->
+  <dialog id="modale" aria-labelledby="modale-titre">
+    <header class="modale-entete">
+      <h2 id="modale-titre"></h2>
+      <div class="modale-deco" aria-hidden="true">
+        <span class="bulle bulle--feuille" style="--c: var(--jaune); --t: 2.2rem; left: 0; top: 0;"></span>
+      </div>
+      <button type="button" id="modale-fermer" class="bouton-fermer">Fermer</button>
+    </header>
+
+    <div class="modale-corps">
+      <section>
+        <h3>
+          <span class="bulle bulle--quart" style="--c: var(--vert-1);" aria-hidden="true"></span>
+          Adresse
+        </h3>
+        <p id="modale-adresse"></p>
+      </section>
+
+      <!-- Les blocs de rôles (responsable, assistance…) sont générés par script.js -->
+      <div id="modale-roles"></div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

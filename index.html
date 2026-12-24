@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
+  <main class="page">
     <header class="entete">
       <!-- Décor : composition à trois bulles (aria-hidden = ignoré des lecteurs d'écran) -->
       <div class="composition" aria-hidden="true">
@@ -19,11 +19,32 @@
       </div>
     </header>
 
-    <!-- Conteneur : sert de repère (position: relative) pour les boutons -->
-    <div class="carte" id="carte">
-      <img src="CartePFM.png"
-           alt="Carte de la région Grand Est avec les implantations">
-      <!-- Les boutons sont générés par script.js à partir de lieux.json -->
+    <!-- Deux colonnes (80 % / 20 %) sur grand écran, une seule colonne sinon -->
+    <div class="contenu">
+
+      <!-- Colonne de gauche : la carte. Le conteneur sert de repère
+           (position: relative) pour les boutons des lieux. -->
+      <div class="carte" id="carte">
+        <img src="CartePFM.png"
+             alt="Carte de la région Grand Est avec les implantations">
+        <!-- Les boutons sont générés par script.js à partir de lieux.json -->
+      </div>
+
+      <!-- Colonne de droite : la liste des formations -->
+      <aside class="formations" aria-labelledby="titre-formations">
+        <div class="formations-interieur">
+          <h2 id="titre-formations">
+            <span class="bulle bulle--feuille" style="--c: var(--vert-5);" aria-hidden="true"></span>
+            Formations sur la PFM
+          </h2>
+          <!-- tabindex="0" : permet de faire défiler la liste au clavier -->
+          <div class="formations-defilement" tabindex="0">
+            <!-- La liste est générée par script.js à partir de formations.json -->
+            <ul id="liste-formations" class="liste-formations"></ul>
+          </div>
+        </div>
+      </aside>
+
     </div>
 
     <p id="message-erreur" role="alert" hidden></p>
@@ -48,7 +69,7 @@
         <p id="modale-adresse"></p>
       </section>
 
-      <!-- Les blocs de rôles (responsable, assistance…) sont générés par script.js -->
+      <!-- Les blocs de rôles (responsable, assistante…) sont générés par script.js -->
       <div id="modale-roles"></div>
     </div>
   </dialog>

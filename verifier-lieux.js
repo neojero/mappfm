@@ -1,4 +1,4 @@
-// Vérifie que lieux.json est valide et cohérent.
+// Vérifie que lieux.json et formations.json sont valides et cohérents.
 // Usage local :  node scripts/verifier-lieux.js
 // Utilisé aussi par le workflow GitHub Actions avant chaque déploiement.
 // Aucune dépendance : seulement les modules intégrés à Node.
@@ -32,7 +32,7 @@ const estPourcentage = (v) => typeof v === "number" && v >= 0 && v <= 100;
 // ---------- 1. Les fichiers nécessaires existent (casse comprise) ----------
 // existsSync ne suffit pas : sur Windows/macOS "cartepfm.png" serait accepté,
 // mais GitHub (Linux) le refuserait. On compare donc les noms exacts.
-const fichiersAttendus = ["index.html", "style.css", "script.js", "lieux.json", "CartePFM.png"];
+const fichiersAttendus = ["index.html", "style.css", "script.js", "lieux.json", "formations.json", "CartePFM.png"];
 const fichiersPresents = fs.readdirSync(RACINE);
 fichiersAttendus.forEach((nom) => {
   if (!fichiersPresents.includes(nom)) {
@@ -40,18 +40,30 @@ fichiersAttendus.forEach((nom) => {
   }
 });
 
-// ---------- 2. Le JSON est lisible ----------
-let lieux;
-try {
-  lieux = JSON.parse(fs.readFileSync(path.join(RACINE, "lieux.json"), "utf-8"));
-} catch (e) {
-  console.error("✗ lieux.json n'est pas un JSON valide : " + e.message);
-  console.error("  (cherche une virgule en trop ou manquante, ou un guillemet oublié)");
-  process.exit(1);
+// ---------- 2. Les JSON sont lisibles ----------
+function lireJSON(nomFichier) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(RACINE, nomFichier), "utf-8"));
+  } catch (e) {
+    if (e.code === "ENOENT") {
+      console.error(`✗ ${nomFichier} est introuvable (vérifie le nom et les majuscules).`);
+      process.exit(1);
+    }
+    console.error(`✗ ${nomFichier} n'est pas un JSON valide : ${e.message}`);
+    console.error("  (cherche une virgule en trop ou manquante, ou un guillemet oublié)");
+    process.exit(1);
+  }
 }
+
+const lieux = lireJSON("lieux.json");
+const formations = lireJSON("formations.json");
 
 if (!Array.isArray(lieux) || lieux.length === 0) {
   console.error("✗ lieux.json doit contenir une liste [ ... ] d'au moins un lieu.");
+  process.exit(1);
+}
+if (!Array.isArray(formations) || formations.length === 0) {
+  console.error("✗ formations.json doit contenir une liste [ ... ] d'au moins une formation.");
   process.exit(1);
 }
 
@@ -125,11 +137,48 @@ lieux.forEach((lieu, i) => {
   });
 });
 
+// ---------- 3bis. Chaque formation est correcte ----------
+const CLES_FORMATION = ["trigramme", "nom"];
+const FORMAT_TRIGRAMME = /^[A-Z]{3}$/;
+const trigrammesVus = new Set();
+const nomsVus = new Set();
+
+formations.forEach((formation, i) => {
+  const ou = `Formation n°${i + 1}` + (formation && formation.trigramme ? ` (${formation.trigramme})` : "");
+
+  if (typeof formation !== "object" || formation === null || Array.isArray(formation)) {
+    erreur(`${ou} : doit être un objet { trigramme, nom }`);
+    return;
+  }
+
+  Object.keys(formation).forEach((cle) => {
+    if (!CLES_FORMATION.includes(cle)) {
+      erreur(`${ou} : clé inconnue « ${cle} » (faute de frappe ?)`);
+    }
+  });
+
+  if (typeof formation.trigramme !== "string" || !FORMAT_TRIGRAMME.test(formation.trigramme)) {
+    erreur(`${ou} : « trigramme » doit être exactement 3 lettres majuscules sans accent (ex. DWM)`);
+  } else if (trigrammesVus.has(formation.trigramme)) {
+    erreur(`${ou} : trigramme en double`);
+  } else {
+    trigrammesVus.add(formation.trigramme);
+  }
+
+  if (!estTexte(formation.nom)) {
+    erreur(`${ou} : « nom » obligatoire`);
+  } else if (nomsVus.has(formation.nom.trim().toLowerCase())) {
+    erreur(`${ou} : nom en double (« ${formation.nom} »)`);
+  } else {
+    nomsVus.add(formation.nom.trim().toLowerCase());
+  }
+});
+
 // ---------- 4. Résultat ----------
 if (erreurs.length > 0) {
-  console.error(`✗ ${erreurs.length} problème(s) dans lieux.json :\n`);
+  console.error(`✗ ${erreurs.length} problème(s) dans les données :\n`);
   erreurs.forEach((e) => console.error("  - " + e));
   process.exit(1);   // code ≠ 0 : c'est ce qui fait échouer le workflow
 }
 
-console.log(`✓ lieux.json valide : ${lieux.length} lieu(x) vérifié(s).`);
+console.log(`✓ Données valides : ${lieux.length} lieu(x) et ${formations.length} formation(s) vérifié(s).`);

@@ -69,13 +69,18 @@ h1, h2, h3 {
 .bulle--carre   { border-radius: 32% 32% 32% 0; }
 .bulle--quart   { border-radius: 100% 0 0 0; }
 
+/* ---------- Page ---------- */
+.page {
+  max-width: 1500px;       /* au-delà, la page cesse de s'élargir */
+  margin: 0 auto;
+}
+
 /* ---------- En-tête de la page ---------- */
 .entete {
   display: flex;
   align-items: center;
   gap: 1.75rem;
-  max-width: 900px;
-  margin: 0 auto 1.5rem;
+  margin: 0 0 1.5rem;
 }
 
 /* Composition à trois bulles, de tailles différentes (règle de la charte) */
@@ -99,11 +104,23 @@ h1, h2, h3 {
   font-size: 1.05rem;
 }
 
+/* ---------- Mise en page : carte + formations ---------- */
+/* Deux colonnes en permanence, 80 % / 20 %, quelle que soit la largeur d'écran.
+   4fr + 1fr = 5 parts, dont 4 pour la carte.
+   minmax(0, …) interdit à un long texte d'élargir sa colonne : le 80/20 reste exact.
+   L'espace entre colonnes diminue sur petit écran (de 1,5 rem à 0,5 rem). */
+.contenu {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+}
+
 /* ---------- Carte ---------- */
 .carte {
   position: relative;      /* repère pour les boutons en absolute */
-  max-width: 900px;        /* l'image se redimensionne, les % suivent */
-  margin: 0 auto;
+  width: 100%;
+  max-width: 1115px;       /* largeur réelle de l'image : au-delà elle serait floue */
+  margin: 0 auto;          /* centrée dans sa colonne */
 }
 
 .carte img {
@@ -132,6 +149,112 @@ h1, h2, h3 {
   border-color: var(--cobalt);
   background: rgba(0, 76, 151, 0.12);
   outline: none;           /* le halo cobalt remplace l'outline */
+}
+
+/* ---------- Liste des formations ---------- */
+/* La colonne est un « conteneur » : les règles @container ci-dessous
+   réagissent à SA largeur, pas à celle de l'écran. */
+.formations {
+  container-type: inline-size;
+}
+
+.formations h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.liste-formations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste-formations li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+  line-height: 1.3;
+}
+
+/* Le trigramme : une bulle de dialogue (coin bas-gauche droit) */
+.trigramme {
+  flex: none;
+  min-width: 3.1rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 1rem;
+  background: var(--vert-2);
+  font: 700 0.9rem var(--police-titre);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.formation-nom {
+  min-width: 0;
+  overflow-wrap: break-word;   /* à la ligne aux espaces ; coupe un mot seulement s'il déborde */
+}
+
+/* Colonne étroite (moins de 15 rem, soit environ 240 px) : le trigramme passe
+   au-dessus du nom, qui dispose alors de toute la largeur. */
+@container (max-width: 15rem) {
+  .liste-formations li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+}
+
+/* La liste fait exactement la hauteur de la carte et défile dans sa colonne,
+   au lieu d'allonger toute la page. */
+.formations {
+  position: relative;
+  border-left: 2px solid var(--vert-3);
+}
+
+/* Positionné en absolute : son contenu ne peut pas agrandir la ligne,
+   c'est la carte qui impose la hauteur. */
+.formations-interieur {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding-left: clamp(0.4rem, 1.5vw, 1rem);
+}
+
+.formations-defilement {
+  flex: 1;
+  min-height: 0;           /* indispensable pour que overflow fonctionne en flex */
+  overflow-y: auto;
+}
+
+/* Colonne très étroite (moins de 9 rem, soit environ 144 px) : on réduit les
+   tailles et on autorise la coupure des mots avec un trait d'union. Ici la
+   coupure est préférable à un mot qui déborde. */
+@container (max-width: 9rem) {
+  .formations h2 {
+    font-size: 0.78rem;
+    margin-bottom: 0.5rem;
+    hyphens: auto;
+  }
+  .formations h2 .bulle { display: none; }   /* décor : on gagne de la place */
+
+  .liste-formations li { margin: 0.45rem 0; }
+
+  .trigramme {
+    min-width: 0;
+    padding: 0.08rem 0.35rem;
+    font-size: 0.72rem;
+  }
+
+  .formation-nom {
+    font-size: 0.74rem;
+    line-height: 1.25;
+    hyphens: auto;
+  }
 }
 
 /* ---------- Modale ---------- */
