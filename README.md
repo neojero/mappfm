@@ -14,7 +14,7 @@ Puis ouvrir <http://localhost:8000>. (Un double-clic sur `index.html` ne fonctio
 
 ## Modifier les données
 
-1. Éditer `lieux.json` (lieux et contacts) ou `formations.json` (trigramme et nom complet).
+1. Éditer `lieux.json` (lieux et contacts), `formations.json` (trigramme, nom complet et type) ou `types.json` (types de métiers et couleurs).
 2. Vérifier : `node scripts/verifier-lieux.js`
 3. Commit puis push sur `main` : le site est publié automatiquement.
 

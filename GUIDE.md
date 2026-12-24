@@ -12,7 +12,7 @@ Afficher une image fixe de la région Grand Est. Au clic sur un point, une modal
 
 Pour chaque personne : **prénom, nom, email** (cliquable).
 
-À droite de la carte, une colonne liste les **formations proposées** : le trigramme (3 lettres) suivi du nom complet, triées par trigramme.
+À droite de la carte, une colonne liste les **formations proposées** : le trigramme (3 lettres) suivi du nom complet, **regroupées par type de métier** (tertiaire, informatique, commerce vente, insertion formation, tourisme, pôle tech), chaque type ayant sa couleur de la charte.
 
 ## 2. Structure du projet
 
@@ -22,7 +22,8 @@ carte-grand-est/
 ├── style.css                  ← l'apparence
 ├── script.js                  ← le comportement
 ├── lieux.json                 ← les données des lieux (17 lieux, personnes fictives)
-├── formations.json            ← la liste des formations (9 exemples fictifs)
+├── formations.json            ← la liste des formations (16 exemples fictifs)
+├── types.json                 ← les types de métiers : nom, couleur, ordre d'affichage
 ├── CartePFM.png               ← l'image de fond
 ├── outil-reperage.html        ← outil pour relever les coordonnées (non publié)
 ├── scripts/
@@ -132,15 +133,51 @@ Le titre passe au pluriel automatiquement quand la liste contient plus d'une per
 
 ```json
 [
-  { "trigramme": "DWM", "nom": "Développeur web et web mobile" },
-  { "trigramme": "CDA", "nom": "Concepteur développeur d'applications" }
+  { "trigramme": "DWM", "nom": "Développeur web et web mobile", "type": "informatique" },
+  { "trigramme": "SAD", "nom": "Secrétaire assistant médico-social", "type": "tertiaire" }
 ]
 ```
 
 - Le **trigramme** : exactement 3 lettres majuscules sans accent, **unique**.
 - Le **nom** : texte complet, non vide, unique.
-- L'ordre dans le fichier n'a pas d'importance : le site **trie par trigramme**.
-- Les 9 formations actuelles sont des **exemples fictifs** à remplacer.
+- Le **type** : l'`id` d'un type défini dans `types.json` (voir ci-dessous).
+- L'ordre dans le fichier n'a pas d'importance : le site **trie par trigramme** dans chaque groupe.
+- Les 16 formations actuelles sont des **exemples fictifs** à remplacer.
+
+### Les types de métiers : `types.json`
+
+```json
+[
+  { "id": "tertiaire",    "libelle": "Tertiaire",    "couleur": "framboise", "texte": "blanc" },
+  { "id": "informatique", "libelle": "Informatique", "couleur": "terre",     "texte": "noir"  }
+]
+```
+
+| Champ | Rôle |
+|---|---|
+| `id` | Identifiant utilisé par `formations.json` (minuscules, sans accent, tirets) |
+| `libelle` | Nom affiché dans le titre du groupe |
+| `couleur` | **Nom d'une variable CSS** de la charte (`framboise` pour `--framboise`), jamais un code couleur |
+| `texte` | Couleur du texte dans la pastille : `noir` ou `blanc` |
+
+**L'ordre de `types.json` est l'ordre d'affichage.** Un type sans formation n'est pas affiché.
+
+| Type | Couleur de la charte | Texte | Contraste |
+|---|---|---|---|
+| Tertiaire | Framboise écrasée `#ac145a` (la charte n'a pas de violet) | **blanc** | 7,0 |
+| Informatique | Terre battue `#e35205` | noir | 5,5 |
+| Commerce vente | Vert 1 `#86bc25` | noir | 9,2 |
+| Insertion formation | Bleu azur `#407ec9` | noir | 5,0 |
+| Tourisme | Vert 5 `#149b9d` | noir | 6,2 |
+| Pôle tech | Jaune d'œuf `#ffcd00` | noir | 14,0 |
+
+**Pourquoi un fichier séparé ?** Les types sont décrits **une seule fois**. Chaque formation y renvoie par son `id` : renommer « Pôle tech » en « Pôle technique » se fait en une ligne, sans toucher aux formations (principe DRY, comme pour `ROLES`).
+
+**Pourquoi du texte blanc sur la framboise ?** Le noir n'y atteint que 3,0 de contraste (minimum 4,5). C'est la seule entorse à la règle « textes en noir » de la charte, et le script de vérification interdit de choisir une combinaison illisible.
+
+**Pourquoi des titres de groupe et pas seulement des couleurs ?** Une information ne doit pas passer par la couleur seule (WCAG 1.4.1) : environ 1 homme sur 12 confond le rouge et le vert, et l'orange (informatique) comme le vert clair (commerce vente) font justement partie des couleurs confondues. Le nom du type, écrit, lève toute ambiguïté.
+
+**Ajouter un type** : (1) si besoin, déclarer la couleur dans `:root` de `style.css`, (2) ajouter une ligne dans `types.json`, (3) lancer `node scripts/verifier-lieux.js`.
 
 ### Les deux colonnes avec CSS Grid
 
@@ -198,7 +235,9 @@ Sans cela, à 1000 px, la colonne ne fait que 190 px : côte à côte, les mots 
 
 ### Le JavaScript
 
-- `chargerJSON(fichier)` est réutilisée pour les deux fichiers (principe DRY).
+- `chargerJSON(fichier)` est réutilisée pour les trois fichiers (principe DRY). En cas d'échec, elle ajoute le **nom du fichier** à l'erreur, pour que le message affiché désigne le bon coupable.
+- `creerGroupe(type, formations)` construit un groupe : un titre (bulle + nom du type) et sa liste. Il pose deux variables CSS sur le groupe, `--c` (couleur) et `--texte`, dont héritent le titre et les pastilles. **Le JavaScript ne connaît aucun code couleur** : il écrit seulement `var(--framboise)`.
+- Un `Map` range chaque formation dans la liste de son type. Une formation au type inconnu n'est pas perdue : elle apparaît dans un groupe « Autres » (filet de sécurité, le script de vérification la signalerait avant).
 - `Promise.allSettled` charge `lieux.json` et `formations.json` **en parallèle**. Si l'un échoue, l'autre s'affiche quand même : sans `formations.json`, la carte reste utilisable (testé).
 - `[...formations].sort(...)` trie une **copie** : on ne modifie jamais les données d'origine.
 - `localeCompare(…, "fr")` trie selon les règles de la langue.
@@ -350,7 +389,7 @@ Résultat : tu modifies `lieux.json`, tu fais un push, et une à deux minutes pl
 | `needs: build` | Le déploiement n'a lieu **que si** `build` a réussi |
 | `if: github.event_name != 'pull_request'` | Une Pull Request est vérifiée, jamais publiée |
 
-Le dossier `_site/` ne contient que les 6 fichiers du site (`index.html`, `style.css`, `script.js`, `lieux.json`, `formations.json`, `CartePFM.png`). Les scripts, le README et `outil-reperage.html` ne sont **pas** publiés.
+Le dossier `_site/` ne contient que les 7 fichiers du site (`index.html`, `style.css`, `script.js`, `lieux.json`, `formations.json`, `types.json`, `CartePFM.png`). Les scripts, le README et `outil-reperage.html` ne sont **pas** publiés.
 
 > **À retenir** : la liste est écrite dans la commande `cp` du workflow. Tout **nouveau fichier** nécessaire au site (une police, un logo, un nouveau JSON…) doit y être ajouté, sinon il fonctionne en local mais **manque en ligne**.
 
@@ -369,7 +408,8 @@ Il détecte :
 - une liste de rôle absente ;
 - un `id` en double, un `x` ou `y` hors de 0-100 ;
 - un email absent ou invalide (**sans accent**, ex. `anais.michel@…` et non `anaïs.michel@…`), un prénom ou un nom vide ;
-- dans `formations.json` : un trigramme qui n'a pas exactement 3 majuscules sans accent, un trigramme ou un nom en double, un nom vide, une clé mal orthographiée ;
+- dans `formations.json` : un trigramme qui n'a pas exactement 3 majuscules sans accent, un trigramme ou un nom en double, un nom vide, une clé mal orthographiée, un `type` absent ou **inconnu** (« informatik » au lieu de « informatique ») ;
+- dans `types.json` : un `id` ou un libellé en double, une `couleur` **non déclarée dans `style.css`**, et un texte **illisible** sur sa couleur (contraste inférieur à 4,5). Le script lit les couleurs directement dans `style.css` : il contrôle donc la vraie charte ;
 - un fichier du site manquant, **y compris une différence de majuscules** (`cartepfm.png` fonctionne sur Windows ou macOS, mais **pas sur GitHub**).
 
 ### 9.5 Si le déploiement échoue
@@ -380,7 +420,7 @@ Il détecte :
 | `Get Pages site failed` ou erreur 404 au déploiement | Pages n'est pas réglé sur **GitHub Actions** (étape 3) |
 | Site en ligne mais carte sans points | `lieux.json` introuvable : vérifie le nom et la casse |
 | Image absente | `CartePFM.png` : casse différente entre le fichier et `index.html` |
-| Site en ligne mais liste des formations vide | `formations.json` absent de la commande `cp` du workflow |
+| Site en ligne mais liste des formations vide | `formations.json` ou `types.json` absent de la commande `cp` du workflow |
 | Ancienne version affichée | Vide le cache (Ctrl+Maj+R), puis vérifie l'onglet *Actions* |
 
 ### 9.6 Sécurité et données
@@ -402,7 +442,9 @@ Il détecte :
 9. Créer une nouvelle composition de 2 bulles dans l'en-tête en jouant sur `--rot`, `--t` et `--c`.
 10. Passer une couleur de la palette complémentaire (par exemple `--framboise`) sur la bulle du cartouche et vérifier le contraste du texte.
 11. Ajouter 30 formations à `formations.json` et observer la liste défiler dans sa colonne.
-12. Changer le rapport des colonnes de 80/20 à 70/30 en modifiant **deux chiffres** dans `grid-template-columns`, et observer les trois niveaux d'adaptation de la liste.
+12. Ajouter un 7e type « Santé » dans `types.json` (par exemple en `vert-6`) et une formation de ce type, puis lancer le script de vérification. Retire ensuite le type et relance : que dit le script de cette formation ?
+13. Choisir volontairement le texte `noir` sur la framboise dans `types.json` et lire le message d'erreur du script.
+14. Changer le rapport des colonnes de 80/20 à 70/30 en modifiant **deux chiffres** dans `grid-template-columns`, et observer les trois niveaux d'adaptation de la liste.
 
 ## 11. Étapes suivantes possibles
 

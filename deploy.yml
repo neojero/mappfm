@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@v6
 
       # Node est déjà installé sur ubuntu-latest : pas besoin de setup-node.
-      - name: Vérifier lieux.json et formations.json
+      - name: Vérifier les données (lieux, formations, types)
         run: node scripts/verifier-lieux.js
 
       # ATTENTION : tout nouveau fichier nécessaire au site doit être ajouté à la
@@ -43,7 +43,7 @@ jobs:
       - name: Préparer le dossier de publication
         run: |
           mkdir _site
-          cp index.html style.css script.js lieux.json formations.json CartePFM.png _site/
+          cp index.html style.css script.js lieux.json formations.json types.json CartePFM.png _site/
 
       - name: Envoyer le site comme artefact
         if: github.event_name != 'pull_request'

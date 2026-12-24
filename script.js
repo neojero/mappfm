@@ -11,7 +11,7 @@ const erreur     = document.getElementById("message-erreur");
 const ROLES = [
   { cle: "responsablesFormation",     singulier: "Responsable de Formation",   pluriel: "Responsables de Formation",
     forme: "feuille", couleur: "vert-5", rotation: 0 },
-  { cle: "assistantesFormation",      singulier: "Assistante de Formation",    pluriel: "Assistantes de Formation",
+  { cle: "assistancesFormation",      singulier: "Assistance de Formation",    pluriel: "Assistances de Formation",
     forme: "arche",   couleur: "vert-6", rotation: 0 },
   { cle: "formateursAccompagnateurs", singulier: "Formateur accompagnateur",   pluriel: "Formateurs accompagnateurs",
     forme: "carre",   couleur: "vert-2", rotation: 0 },
@@ -94,15 +94,29 @@ function creerPoint(lieu) {
   carte.appendChild(bouton);
 }
 
-// ---------- 6. Afficher la liste des formations ----------
-function afficherFormations(formations) {
-  const liste = document.getElementById("liste-formations");
+// ---------- 6. Afficher les formations, groupées par type ----------
+const trierParTrigramme = (liste) =>
+  [...liste].sort((a, b) => a.trigramme.localeCompare(b.trigramme, "fr"));
 
-  // On trie une COPIE ([...formations]) : on ne modifie pas les données d'origine.
-  const triees = [...formations].sort((a, b) =>
-    a.trigramme.localeCompare(b.trigramme, "fr"));
+// Un groupe = un titre (bulle de couleur + nom du type) et la liste de ses formations.
+function creerGroupe(type, formations) {
+  const groupe = document.createElement("section");
+  groupe.className = "groupe-formations";
+  // Variables CSS posées sur le groupe : le titre et les pastilles en héritent.
+  groupe.style.setProperty("--c", "var(--" + type.couleur + ")");
+  groupe.style.setProperty("--texte", "var(--" + type.texte + ")");
 
-  triees.forEach((formation) => {
+  const titre = document.createElement("h3");
+  const bulle = document.createElement("span");
+  bulle.className = "bulle bulle--feuille";
+  bulle.setAttribute("aria-hidden", "true");   // le nom du type est écrit : la bulle est décor
+  titre.append(bulle, type.libelle);
+  groupe.appendChild(titre);
+
+  const liste = document.createElement("ul");
+  liste.className = "liste-formations";
+
+  trierParTrigramme(formations).forEach((formation) => {
     const ligne = document.createElement("li");
 
     const trigramme = document.createElement("span");
@@ -116,13 +130,44 @@ function afficherFormations(formations) {
     ligne.append(trigramme, nom);
     liste.appendChild(ligne);
   });
+
+  groupe.appendChild(liste);
+  return groupe;
+}
+
+function afficherFormations(formations, types) {
+  const conteneur = document.getElementById("liste-formations");
+
+  // Range chaque formation dans la liste de son type
+  const parType = new Map(types.map((type) => [type.id, []]));
+  const autres = [];
+  formations.forEach((formation) => {
+    (parType.get(formation.type) || autres).push(formation);
+  });
+
+  // Les groupes suivent l'ordre de types.json ; un type vide n'est pas affiché
+  types.forEach((type) => {
+    const liste = parType.get(type.id);
+    if (liste.length > 0) conteneur.appendChild(creerGroupe(type, liste));
+  });
+
+  // Filet de sécurité : une formation au type inconnu reste visible, plutôt que de disparaître
+  if (autres.length > 0) {
+    conteneur.appendChild(
+      creerGroupe({ libelle: "Autres", couleur: "vert-2", texte: "noir" }, autres));
+  }
 }
 
 // ---------- 7. Charger les données ----------
 async function chargerJSON(fichier) {
-  const reponse = await fetch(fichier);
-  if (!reponse.ok) throw new Error(fichier + " : HTTP " + reponse.status);
-  return reponse.json();
+  try {
+    const reponse = await fetch(fichier);
+    if (!reponse.ok) throw new Error("HTTP " + reponse.status);
+    return await reponse.json();
+  } catch (e) {
+    e.fichier = fichier;   // on retient le nom du fichier pour le message d'erreur
+    throw e;
+  }
 }
 
 async function initCarte() {
@@ -131,27 +176,30 @@ async function initCarte() {
 }
 
 async function initFormations() {
-  afficherFormations(await chargerJSON("formations.json"));
+  // Les deux fichiers sont chargés en parallèle
+  const [formations, types] = await Promise.all([
+    chargerJSON("formations.json"),
+    chargerJSON("types.json")
+  ]);
+  afficherFormations(formations, types);
 }
 
 async function init() {
-  // allSettled : les deux chargements se font en parallèle, et si l'un échoue
-  // l'autre s'affiche quand même (la carte reste utilisable sans la liste).
-  const fichiers = ["lieux.json", "formations.json"];
+  // allSettled : si le chargement de la liste échoue, la carte s'affiche quand même (et inversement).
   const resultats = await Promise.allSettled([initCarte(), initFormations()]);
 
-  const echecs = [];
-  resultats.forEach((resultat, i) => {
+  const echecs = new Set();
+  resultats.forEach((resultat) => {
     if (resultat.status === "rejected") {
-      echecs.push(fichiers[i]);
+      echecs.add(resultat.reason.fichier || "un fichier de données");
       console.error(resultat.reason);
     }
   });
 
-  if (echecs.length > 0) {
+  if (echecs.size > 0) {
     erreur.hidden = false;
     erreur.textContent =
-      "Impossible de charger : " + echecs.join(", ") + ". Ouvre la page via " +
+      "Impossible de charger : " + [...echecs].join(", ") + ". Ouvre la page via " +
       "un serveur local (voir le guide), pas en double-cliquant sur le fichier.";
   }
 }

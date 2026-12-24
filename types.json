@@ -1,0 +1,8 @@
+[
+  { "id": "tertiaire",           "libelle": "Tertiaire",           "couleur": "framboise", "texte": "blanc" },
+  { "id": "informatique",        "libelle": "Informatique",        "couleur": "terre",     "texte": "noir"  },
+  { "id": "commerce-vente",      "libelle": "Commerce vente",      "couleur": "vert-1",    "texte": "noir"  },
+  { "id": "insertion-formation", "libelle": "Insertion formation", "couleur": "azur",      "texte": "noir"  },
+  { "id": "tourisme",            "libelle": "Tourisme",            "couleur": "vert-5",    "texte": "noir"  },
+  { "id": "pole-tech",           "libelle": "Pôle tech",           "couleur": "jaune",     "texte": "noir"  }
+]

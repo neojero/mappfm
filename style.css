@@ -186,8 +186,9 @@ h1, h2, h3 {
   flex: none;
   min-width: 3.1rem;
   padding: 0.12rem 0.5rem;
-  border-radius: 1rem;
-  background: var(--vert-2);
+  border-radius: 0.8rem;
+  background: var(--c, var(--vert-2));    /* --c : couleur du type (posée par script.js) */
+  color: var(--texte, var(--noir));       /* noir, ou blanc sur la framboise */
   font: 700 0.9rem var(--police-titre);
   letter-spacing: 0.04em;
   text-align: center;
@@ -196,6 +197,22 @@ h1, h2, h3 {
 .formation-nom {
   min-width: 0;
   overflow-wrap: break-word;   /* à la ligne aux espaces ; coupe un mot seulement s'il déborde */
+}
+
+/* Un groupe = un type de métier. --c et --texte sont posées sur le groupe
+   par script.js : le titre et les pastilles en héritent. */
+.groupe-formations {
+  margin-top: 1.1rem;
+}
+.groupe-formations:first-child { margin-top: 0; }
+
+.formations h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.2rem;
+  font-size: 0.98rem;
+  line-height: 1.2;
 }
 
 /* Colonne étroite (moins de 15 rem, soit environ 240 px) : le trigramme passe
@@ -241,6 +258,13 @@ h1, h2, h3 {
     hyphens: auto;
   }
   .formations h2 .bulle { display: none; }   /* décor : on gagne de la place */
+
+  .groupe-formations { margin-top: 0.8rem; }
+  .formations h3 {
+    font-size: 0.74rem;
+    hyphens: auto;
+  }
+  .formations h3 .bulle { display: none; }   /* la couleur reste portée par les pastilles */
 
   .liste-formations li { margin: 0.45rem 0; }
 
